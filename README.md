@@ -1,3 +1,41 @@
+# bud-skills
+
+A personal fork of [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, © Matt Pocock; see `LICENSE`), trimmed to the skills I use and adapted for Kaneo and my conventions. The plugin is `bud-skills` in the marketplace `bud`.
+
+## What changed from upstream
+
+- **New `conventions` skill** (`skills/bud/conventions/`): Go stdlib-first, "Why this dependency?" checks, performance trade-offs, stack defaults, citations, and Kaneo as the issue tracker. The skills below load it.
+- **`grill-me`, `grill-with-docs`**: also load `conventions`.
+- **`to-spec`**: publishes a Kaneo task (`<prefix> Spec: <name>`) and confirms design choices first; adds Dependencies, Performance and Sources sections.
+- **`to-tickets`**: publishes Kaneo tasks in the Do / Done when format with `subtask` and `blocks` relations.
+- **`implement`**: one Kaneo ticket per run, commits prefixed `BUD-42:`, stops in `in-review` for my approval.
+- **`code-review`**: finds the spec from Kaneo ticket IDs in commits or the branch name.
+- **`ask-bud`** (`skills/bud/ask-bud/`): `ask-matt`'s skill router, rewritten for this plugin's skills and Kaneo.
+- **`socratic-tutor`** (`skills/bud/socratic-tutor/`): replaces `teach`. Based on Jane Street's [socratic-tutor](https://github.com/janestreet/agent_skills/blob/master/socratic-tutor/SKILL.md) (MIT, © Jane Street Group, LLC; license in that folder), plus mission, cited sources, Go examples and a `./tutor/` state file.
+- **Plugin list** (`.claude-plugin/plugin.json`): only the kept skills. Upstream skills not listed stay in the tree so upstream merges stay clean; add a path back to the list to enable one.
+- Removed upstream's release and triage-bot workflows.
+
+## Install
+
+- **claude.ai / Desktop (syncs to Claude Code):** Customize > Plugins > Add > Add marketplace > `jgarner9/bud-skills`, then add `bud-skills`. Remove `mattpocock-skills` so the names don't clash.
+- **Claude Code only:**
+
+```
+/plugin install bud-skills --marketplace jgarner9/bud-skills
+```
+
+## Pull upstream updates
+
+```
+git remote add upstream https://github.com/mattpocock/skills.git   # once
+git fetch upstream
+git merge upstream/main
+```
+
+Expect conflicts only in the files listed above.
+
+---
+
 <p>
   <a href="https://www.aihero.dev/s/skills-newsletter">
     <picture>
