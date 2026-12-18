@@ -13,7 +13,7 @@ Call the Skill tool for "conventions" first: it defines the Kaneo tracker, task 
 
 ### 1. Gather context
 
-Work from the conversation. If the user passes a Kaneo ticket ID (such as `BUD-41`), fetch it and its comments, and treat it as the spec. Note its project and title prefix.
+Work from the conversation. If the user passes a Kaneo ticket ID (such as `BUD-41`), fetch it and its comments, and treat it as the spec. Note its project and title convention.
 
 ### 2. Explore the codebase (optional)
 
@@ -40,7 +40,7 @@ No ticket may add a third-party dependency the spec didn't approve. If one seems
 
 Show the breakdown as a numbered list. For each ticket:
 
-- **Title**: `<prefix> <short title>`
+- **Title**: `[<area>]: <short title>` (see conventions)
 - **Blocked by**: which tickets, if any
 - **Do**: the end-to-end behaviour it makes work
 - **Done when**: the acceptance criteria

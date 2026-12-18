@@ -64,7 +64,7 @@ Work is tracked in Kaneo, through the Kaneo connector's tools. **Kaneo is the re
 
      - Project: RC Stream (slug RC)
      - Spec titles: `RC Spec: <name>`
-     - Ticket titles: `<feature-tag>: <title>`
+     - Ticket titles: `[<feature-tag>]: <title>`
      ```
 
   Outside a repo (planning in chat), ask which project to use, offering Someday for anything not yet tied to one.
@@ -72,7 +72,7 @@ Work is tracked in Kaneo, through the Kaneo connector's tools. **Kaneo is the re
 
 ### Tasks
 
-- **Titles**: use the prefixes recorded in `CLAUDE.md`. If none are recorded, propose them and record them once confirmed. Defaults: on BUD, a phase prefix (`P1` to `P8`, see existing tasks); elsewhere, specs `<SLUG> Spec: <name>` and tickets prefixed with a short feature tag (`camera-feed: ...`), since Kaneo already numbers tasks `RC-12`.
+- **Titles**: use the prefixes recorded in `CLAUDE.md`. If none are recorded, propose them and record them once confirmed. Tickets start with the area being worked on in square brackets, then a colon: `[nvim]: completion with blink.cmp`, `[camera-feed]: stream one camera`. The area is a short lowercase tag (a feature, a tool, a docs page) that groups tickets inside the project; Kaneo already numbers tasks `RC-12`, so the tag carries meaning, not order. Specs are titled `<SLUG> Spec: <name>`, with no tag. Defaults when nothing is recorded: on BUD, the phase stays in front of the tag (`P4 [devbox]: ...`, phases `P1` to `P8`, see existing tasks); elsewhere, a feature tag as above.
 - **Task body**:
 
 ```
