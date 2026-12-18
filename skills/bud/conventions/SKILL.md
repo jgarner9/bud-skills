@@ -46,8 +46,13 @@ When `domain-modeling` writes an ADR, include where relevant a **Dependencies** 
 
 ## Issue tracker: Kaneo
 
-Work is tracked in Kaneo, through the Kaneo connector's tools.
-- **One project per repo or effort.** Project **Bud** (slug **BUD**) is only for setting up the Bud system itself (tools, skills, devbox). Feature work in a repo gets that repo's own project.
+Work is tracked in Kaneo, through the Kaneo connector's tools. **Kaneo is the record**: a task holds everything needed to pick the work up again.
+
+### Projects
+
+- **One project per real project** (a repo, or an effort outside a repo), so each one is separate and has a clear finish. Project **Bud** (slug **BUD**) is only for setting up the Bud system itself (tools, skills, devbox). Feature work in a repo gets that repo's own project.
+- **Someday** (slug **SD**) holds earmarked items that don't belong to a project yet. Capture a loose idea there with the `idea` label rather than inventing a project for it. When one becomes real work, move it into its project with `move_task` (status `to-do`), retitle it with that project's prefixes, and drop `idea` if it is now committed work. Someday is never archived.
+- **Finished means archived.** A project is finished when every task is in `done`. When you move a project's last open task to `done`, tell the user and suggest archiving the project. The user archives it in Kaneo (the connector has no archive call). Before creating a project, check archived ones too (`includeArchived`), in case the work is a return to an old project: ask whether to reuse it.
 - **Finding the project**, in order:
   1. The repo's `CLAUDE.md` (or `AGENTS.md`) has a `## Kaneo` section naming the project: use it.
   2. Otherwise list the projects and look for one matching the repo name. If you find it, ask the user to confirm, then record it (step 4).
@@ -59,12 +64,15 @@ Work is tracked in Kaneo, through the Kaneo connector's tools.
 
      - Project: RC Stream (slug RC)
      - Spec titles: `RC Spec: <name>`
-     - Ticket titles: `<feature-tag>: <title>`
+     - Ticket titles: `[<feature-tag>]: <title>`
      ```
 
-  Outside a repo (planning in chat), ask which project to use.
+  Outside a repo (planning in chat), ask which project to use, offering Someday for anything not yet tied to one.
 - **Columns** (status slugs): `to-do`, `in-progress`, `in-review`, `done`. A new project gets these four.
-- **Titles**: use the prefixes recorded in `CLAUDE.md`. If none are recorded, propose them and record them once confirmed. Defaults: on BUD, a phase prefix (`P1` to `P8`, see existing tasks); elsewhere, specs `<SLUG> Spec: <name>` and tickets prefixed with a short feature tag (`camera-feed: ...`), since Kaneo already numbers tasks `RC-12`.
+
+### Tasks
+
+- **Titles**: use the prefixes recorded in `CLAUDE.md`. If none are recorded, propose them and record them once confirmed. Tickets start with the area being worked on in square brackets, then a colon: `[nvim]: completion with blink.cmp`, `[camera-feed]: stream one camera`. The area is a short lowercase tag (a feature, a tool, a docs page) that groups tickets inside the project; Kaneo already numbers tasks `RC-12`, so the tag carries meaning, not order. Specs are titled `<SLUG> Spec: <name>`, with no tag. Defaults when nothing is recorded: on BUD, the phase stays in front of the tag (`P4 [devbox]: ...`, phases `P1` to `P8`, see existing tasks); elsewhere, a feature tag as above.
 - **Task body**:
 
 ```
@@ -78,5 +86,16 @@ Spec: <spec ticket ID, if any>
 ```
 
 - **Relations**: `subtask` (spec → ticket), `blocks` (blocker → blocked).
-- **Ticket IDs** look like `BUD-42` or `RC-12`. Put the ID at the start of commit messages (`BUD-42: ...`) so reviews can find the ticket.
-- No labels are used.
+- **Labels**: three workspace labels, with the same meaning in every project, so the user can filter across all of them:
+  - `idea`: not committed to yet (most Someday items).
+  - `bug`: something that worked, or should work, is broken.
+  - `chore`: upkeep with no new behaviour (dependency bumps, cleanup, docs, config).
+
+  Feature tickets and specs get no label. A task gets at most one. Don't create other labels without asking the user. Look the labels up with `list_workspace_labels` and attach them with `attach_label_to_task`.
+
+### The task is the record
+
+- **Specs and planning notes live in the task**: the spec in its description, and decisions, findings and review notes as comments. A repo file is only for a spec too long for Kaneo; the task then links to it.
+- **Decisions made in conversation go back to the task.** When the user settles something that changes a ticket (scope, a "Done when" line, a blocker), update the task or comment on it in the same turn, so nobody has to dig through a chat to find it.
+- **Ticket IDs** look like `BUD-42` or `RC-12`. Put the ID at the start of commit messages (`BUD-42: ...`) and branch names, so reviews can find the ticket.
+- **PRs link back.** A PR title starts with the ticket ID, and its body names it (see the `pr` skill). When a PR opens, comment its link on the task.

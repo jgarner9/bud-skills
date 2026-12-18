@@ -9,9 +9,11 @@ metadata:
     url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
 ---
 
-Use this template for writing the PR body:
+Use this template for writing the PR body. When the work has a Kaneo ticket, the PR title starts with its ID (`RC-12: ...`) and the body opens with the `Kaneo:` line; leave the line out when there is no ticket. Keep any attribution lines the environment requires above it.
 
 ```markdown
+Kaneo: <ticket ID, such as RC-12>
+
 ## Summary
 
 <diagram, diff-sketch, or tree>

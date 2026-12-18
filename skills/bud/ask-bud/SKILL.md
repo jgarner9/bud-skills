@@ -7,7 +7,7 @@ description: Ask which skill or flow fits your situation. A router over the skil
 
 You don't remember every skill, so ask.
 
-Tickets live in **Kaneo** (see the `conventions` skill), and every planning and build skill applies the user's conventions. This plugin is a fork of Matt Pocock's skills, trimmed and adapted.
+Tickets live in **Kaneo** (see the `conventions` skill), with one project per real project that is archived once every task is done. Every planning and build skill applies the user's conventions. A loose idea that isn't work yet goes to the **Someday** project with the `idea` label; no skill is needed for that. This plugin is a fork of Matt Pocock's skills, trimmed and adapted.
 
 Before stating what a skill does or recommending a step be skipped, read that skill's SKILL.md: the summaries here are for orientation only.
 

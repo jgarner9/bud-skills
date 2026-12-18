@@ -13,7 +13,7 @@ Call the Skill tool for "conventions" first: it defines the Kaneo tracker, task 
 
 ### 1. Gather context
 
-Work from the conversation. If the user passes a Kaneo ticket ID (such as `BUD-41`), fetch it and its comments, and treat it as the spec. Note its project and title prefix.
+Work from the conversation. If the user passes a Kaneo ticket ID (such as `BUD-41`), fetch it and its comments, and treat it as the spec. Note its project and title convention.
 
 ### 2. Explore the codebase (optional)
 
@@ -40,16 +40,17 @@ No ticket may add a third-party dependency the spec didn't approve. If one seems
 
 Show the breakdown as a numbered list. For each ticket:
 
-- **Title**: `<prefix> <short title>`
+- **Title**: `[<area>]: <short title>` (see conventions)
 - **Blocked by**: which tickets, if any
 - **Do**: the end-to-end behaviour it makes work
 - **Done when**: the acceptance criteria
+- **Label**: `bug`, `chore`, or none
 
 Ask: is the granularity right? Are the blocking edges right (each depends only on tickets that truly gate it)? Should any be merged or split? Iterate until the user approves.
 
 ### 5. Publish to Kaneo
 
-Create the tasks in dependency order (blockers first) so each can reference real IDs. Each task: status `to-do`, the spec's priority unless told otherwise, and the task body from conventions.
+Create the tasks in dependency order (blockers first) so each can reference real IDs. Each task: status `to-do`, the spec's priority unless told otherwise, and the task body from conventions. Attach the `bug` or `chore` label to a ticket that is one (see conventions); feature tickets get none.
 
 Then add native relations: `subtask` from the spec task to each ticket (when there is one), and `blocks` from each blocker to the ticket it blocks.
 
