@@ -10,6 +10,8 @@ A personal fork of [mattpocock/skills](https://github.com/mattpocock/skills) (MI
 - **`to-tickets`**: publishes Kaneo tasks in the Do / Done when format with `subtask` and `blocks` relations.
 - **`implement`**: one Kaneo ticket per run, commits prefixed `BUD-42:`, stops in `in-review` for my approval.
 - **`code-review`**: finds the spec from Kaneo ticket IDs in commits or the branch name.
+- **`ask-bud`** (`skills/bud/ask-bud/`): `ask-matt`'s skill router, rewritten for this plugin's skills and Kaneo.
+- **`socratic-tutor`** (`skills/bud/socratic-tutor/`): replaces `teach`. Based on Jane Street's [socratic-tutor](https://github.com/janestreet/agent_skills/blob/master/socratic-tutor/SKILL.md) (MIT, © Jane Street Group, LLC; license in that folder), plus mission, cited sources, Go examples and a `./tutor/` state file.
 - **Plugin list** (`.claude-plugin/plugin.json`): only the kept skills. Upstream skills not listed stay in the tree so upstream merges stay clean; add a path back to the list to enable one.
 - Removed upstream's release and triage-bot workflows.
 

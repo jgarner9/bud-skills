@@ -32,6 +32,13 @@
     "./skills/engineering/pr",
     "./skills/engineering/retro",
     "./skills/engineering/codebase-design",
-    "./skills/engineering/research"
+    "./skills/engineering/research",
+    "./skills/engineering/improve-codebase-architecture",
+    "./skills/engineering/wizard",
+    "./skills/productivity/to-questionnaire",
+    "./skills/productivity/wait-what",
+    "./skills/productivity/writing-for-agents",
+    "./skills/bud/ask-bud",
+    "./skills/bud/socratic-tutor"
   ]
 }
