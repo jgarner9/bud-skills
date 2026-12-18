@@ -1,17 +1,44 @@
 ---
 name: implement
-description: "Implement a piece of work based on a spec or set of tickets."
+description: "Implement one Kaneo ticket test-first, then stop for the user's review before it moves on."
 disable-model-invocation: true
 ---
 
-Implement the work described by the user in the spec or tickets.
+Implement exactly one ticket, then stop for review.
 
-If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
+Call the Skill tool for "conventions" first.
 
-Call the Skill tool with "tdd" where possible, at pre-agreed seams.
+## 1. Load the ticket
 
-Run typechecking regularly, single test files regularly, and the full test suite once at the end.
+- Fetch the Kaneo task by its ID, with its comments and relations. Fetch its spec task too (the `subtask` parent or the `Spec:` line).
+- State the ticket's title before starting. If the reference is ambiguous, ask.
+- If any blocker is not in `done`, stop and say which.
+- Move the task to `in-progress`.
 
-Once done, commit your work to the current branch.
+If the user gives no ticket and the work is small and was just discussed, implement it from the conversation and skip the Kaneo steps.
 
-Then call the Skill tool with "code-review" to review all commits made in this session. Commit any fixes on top.
+## 2. Branch
+
+On the default branch, create `bud-<number>-<short-slug>` (such as `bud-42-login-form`). Otherwise stay on the current branch.
+
+## 3. Build
+
+- Call the Skill tool for "tdd" and work red-green at the seams the spec agreed.
+- No unapproved third-party dependencies: stop and ask with a "Why this dependency?" answer.
+- Call out the performance trade-offs you make.
+- Run checks often and narrowly: for Go, `gofmt`/`go vet` and `go test` on the package you're changing. At the end, run the full suite once (`go test ./...`) and `govulncheck ./...` if installed. For other languages, the equivalent typecheck, lint and tests.
+
+## 4. Commit and review
+
+- Commit with messages that start with the ticket ID (`BUD-42: ...`).
+- Call the Skill tool for "code-review" over the commits made in this session. Commit fixes on top.
+
+## 5. Stop for review
+
+Do NOT move the ticket to `done` and do NOT start another ticket. Instead:
+
+1. Move the task to `in-review`.
+2. Add a Kaneo comment: branch, commits, what changed, how it was verified (commands and results), dependencies added (or none), performance notes, open questions.
+3. Give the user the same as a short summary, with each "Done when" criterion marked met or not met, and ask them to review.
+
+Only when the user approves: move the task to `done`, or open a draft PR first if they want one (the "pr" skill shapes the body). Then suggest `/clear` before the next ticket in the frontier.
