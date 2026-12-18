@@ -1,7 +1,6 @@
 ---
 name: implement
-description: "Implement one Kaneo ticket test-first, then stop for the user's review before it moves on."
-disable-model-invocation: true
+description: "Implement one Kaneo ticket test-first, then stop for the user's review before it moves on. Use only when the user asks for it."
 ---
 
 Implement exactly one ticket, then stop for review.
@@ -19,7 +18,7 @@ If the user gives no ticket and the work is small and was just discussed, implem
 
 ## 2. Branch
 
-On the default branch, create `bud-<number>-<short-slug>` (such as `bud-42-login-form`). Otherwise stay on the current branch.
+On the default branch, create `<project-slug>-<number>-<short-slug>` in lowercase (such as `rc-12-camera-feed`). Otherwise stay on the current branch.
 
 ## 3. Build
 
@@ -30,7 +29,7 @@ On the default branch, create `bud-<number>-<short-slug>` (such as `bud-42-login
 
 ## 4. Commit and review
 
-- Commit with messages that start with the ticket ID (`BUD-42: ...`).
+- Commit with messages that start with the ticket ID (`RC-12: ...`).
 - Call the Skill tool for "code-review" over the commits made in this session. Commit fixes on top.
 
 ## 5. Stop for review

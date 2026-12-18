@@ -1,7 +1,6 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it as a Kaneo task: no interview, just synthesis of what you've already discussed. The user confirms the design choices before it's published."
-disable-model-invocation: true
+description: "Turn the current conversation into a spec and publish it as a Kaneo task: no interview, just synthesis of what you've already discussed. The user confirms the design choices before it's published. Use only when the user asks for it."
 ---
 
 Synthesize the conversation and your codebase understanding into a spec, and publish it to Kaneo. Do NOT start a new interview: use what you know.

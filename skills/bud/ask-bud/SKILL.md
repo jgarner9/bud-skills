@@ -1,7 +1,6 @@
 ---
 name: ask-bud
-description: Ask which skill or flow fits your situation. A router over the skills in the bud-skills plugin.
-disable-model-invocation: true
+description: Ask which skill or flow fits your situation. A router over the skills in the bud-skills plugin. Use only when the user asks for it.
 ---
 
 # Ask Bud
