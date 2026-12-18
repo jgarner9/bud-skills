@@ -13,6 +13,11 @@ Apply these on top of whatever skill is running.
 
 **Explain like good docs.** The user is moving into backend and systems work and wants to understand the architecture, not just approve it. Give each option a short explanation of how it works and what it costs, not only a label.
 
+## Running the skills
+
+- **Starting a skill without a slash command.** Where slash commands aren't available (such as project threads in the Claude app), the user asks in words. Treat "grill me on this", "write the spec", "make the tickets" or "implement RC-12" as `/grill-with-docs`, `/to-spec`, `/to-tickets` and `/implement RC-12`, and load that skill with the Skill tool. When a skill suggests a next step, give both forms.
+- **Sub-agents.** Where a skill says to dispatch a sub-agent or background agent, do so only if this environment provides them and allows them; some hosted sessions allow them only when the user asks. Otherwise do the same work yourself, inline, and keep its output as separate as the sub-agent's would have been.
+
 ## Language and libraries
 
 - Default to Go and its standard library. JS, Python or Bash are fine when they fit better: say why.
@@ -42,9 +47,24 @@ When `domain-modeling` writes an ADR, include where relevant a **Dependencies** 
 ## Issue tracker: Kaneo
 
 Work is tracked in Kaneo, through the Kaneo connector's tools.
-- **Project**: list the projects and pick the one matching the repo or the work. Bud system work lives in project **Bud** (slug **BUD**). If none clearly matches, ask. Never create a project without asking.
-- **Columns** (status slugs): `to-do`, `in-progress`, `in-review`, `done`.
-- **Titles**: follow the project's prefix convention (read a few existing tasks; on BUD it's a phase prefix such as `P3`).
+- **One project per repo or effort.** Project **Bud** (slug **BUD**) is only for setting up the Bud system itself (tools, skills, devbox). Feature work in a repo gets that repo's own project.
+- **Finding the project**, in order:
+  1. The repo's `CLAUDE.md` (or `AGENTS.md`) has a `## Kaneo` section naming the project: use it.
+  2. Otherwise list the projects and look for one matching the repo name. If you find it, ask the user to confirm, then record it (step 4).
+  3. If none matches, propose a new project: a name from the repo, a short uppercase slug (such as `RC` for `rc-stream`) and the four columns below. Create it only after the user says yes.
+  4. Record the choice in the repo's `CLAUDE.md` (create it if there's neither file):
+
+     ```
+     ## Kaneo
+
+     - Project: RC Stream (slug RC)
+     - Spec titles: `RC Spec: <name>`
+     - Ticket titles: `<feature-tag>: <title>`
+     ```
+
+  Outside a repo (planning in chat), ask which project to use.
+- **Columns** (status slugs): `to-do`, `in-progress`, `in-review`, `done`. A new project gets these four.
+- **Titles**: use the prefixes recorded in `CLAUDE.md`. If none are recorded, propose them and record them once confirmed. Defaults: on BUD, a phase prefix (`P1` to `P8`, see existing tasks); elsewhere, specs `<SLUG> Spec: <name>` and tickets prefixed with a short feature tag (`camera-feed: ...`), since Kaneo already numbers tasks `RC-12`.
 - **Task body**:
 
 ```
@@ -58,5 +78,5 @@ Spec: <spec ticket ID, if any>
 ```
 
 - **Relations**: `subtask` (spec → ticket), `blocks` (blocker → blocked).
-- **Ticket IDs** look like `BUD-42`. Put the ID at the start of commit messages (`BUD-42: ...`) so reviews can find the ticket.
+- **Ticket IDs** look like `BUD-42` or `RC-12`. Put the ID at the start of commit messages (`BUD-42: ...`) so reviews can find the ticket.
 - No labels are used.

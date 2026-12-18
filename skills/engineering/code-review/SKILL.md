@@ -8,7 +8,7 @@ Two-axis review of the changes since a fixed point the user supplies:
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
 
-Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
+Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window. If sub-agents aren't available or aren't allowed in this environment (some hosted sessions only allow them when the user asks), do the same work yourself, inline: run the Standards review, then the Spec review, keeping their findings separate.
 
 The issue tracker is Kaneo: call the Skill tool for "conventions" for how it works. Its coding conventions (Go stdlib-first, no unapproved dependencies, performance trade-offs called out) also count as documented standards for the Standards axis.
 
@@ -26,7 +26,7 @@ Before going further, confirm the fixed point resolves (`git rev-parse <fixed-po
 
 Look for the originating spec, in this order:
 
-1. Kaneo ticket IDs in the commit messages or branch name (`BUD-42: ...`, `bud-42-login-form`): fetch that task with the Kaneo connector, plus its spec task (the `subtask` parent or its `Spec:` line).
+1. Kaneo ticket IDs in the commit messages or branch name (`RC-12: ...`, `rc-12-camera-feed`): fetch that task with the Kaneo connector, plus its spec task (the `subtask` parent or its `Spec:` line).
 2. A path the user passed as an argument.
 3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
 4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".

@@ -1,7 +1,6 @@
 ---
 name: to-tickets
-description: Break a plan, spec, or the current conversation into tracer-bullet Kaneo tasks in the Do / Done when format, with native subtask and blocking links.
-disable-model-invocation: true
+description: Break a plan, spec, or the current conversation into tracer-bullet Kaneo tasks in the Do / Done when format, with native subtask and blocking links. Use only when the user asks for it.
 ---
 
 # To Tickets
