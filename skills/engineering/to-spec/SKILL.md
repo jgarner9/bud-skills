@@ -21,9 +21,10 @@ Call the Skill tool for "conventions" first: it defines the Kaneo tracker, the d
    - title: `<prefix> Spec: <feature name>`
    - status: `to-do`
    - priority: as confirmed
+   - no label (labels are for `idea`, `bug` and `chore` tasks)
    - description: the template below, in Markdown.
 
-   If the description is too long for Kaneo, put the full spec at `docs/specs/<feature-slug>.md`, commit it, and make the task description the Problem, Solution, and the file path.
+   Kaneo is the record, so the spec lives in the task. Only if the description is too long for Kaneo, put the full spec at `docs/specs/<feature-slug>.md`, commit it, and make the task description the Problem, Solution, and the file path.
 
 6. **Report** the new ticket ID and suggest `/to-tickets <ID>` next.
 

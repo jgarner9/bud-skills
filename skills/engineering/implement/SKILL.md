@@ -34,10 +34,10 @@ On the default branch, create `<project-slug>-<number>-<short-slug>` in lowercas
 
 ## 5. Stop for review
 
-Do NOT move the ticket to `done` and do NOT start another ticket. Instead:
+Do NOT move the ticket to `done` and do NOT start another ticket. Kaneo is the record, so what you report goes on the task as well as to the user. Instead:
 
 1. Move the task to `in-review`.
 2. Add a Kaneo comment: branch, commits, what changed, how it was verified (commands and results), dependencies added (or none), performance notes, open questions.
 3. Give the user the same as a short summary, with each "Done when" criterion marked met or not met, and ask them to review.
 
-Only when the user approves: move the task to `done`, or open a draft PR first if they want one (the "pr" skill shapes the body). Then suggest `/clear` before the next ticket in the frontier.
+Only when the user approves: move the task to `done`, or open a draft PR first if they want one (the "pr" skill shapes the body, and the PR title starts with the ticket ID). When a PR opens, comment its link on the task. If that was the project's last open task, say so and suggest archiving the project (see conventions). Otherwise suggest `/clear` before the next ticket in the frontier.
