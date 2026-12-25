@@ -1,6 +1,6 @@
 {
   "name": "bud-skills",
-  "version": "0.3.0",
+  "version": "0.5.0",
   "description": "Personal fork of Matt Pocock's skills: the grill, spec, tickets, implement flow adapted for Kaneo and Go stdlib-first conventions.",
   "author": {
     "name": "jgarner9"

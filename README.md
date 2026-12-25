@@ -4,7 +4,7 @@ A personal fork of [mattpocock/skills](https://github.com/mattpocock/skills) (MI
 
 ## What changed from upstream
 
-- **New `conventions` skill** (`skills/bud/conventions/`): Go stdlib-first, "Why this dependency?" checks, performance trade-offs, stack defaults, citations, and Kaneo as the issue tracker (one project per real project, archived when done; a Someday project for loose items; shared `idea`, `bug` and `chore` labels; the task is the record and PRs link back). The skills below load it.
+- **New `conventions` skill** (`skills/bud/conventions/`): Go stdlib-first, "Why this dependency?" checks, performance trade-offs, stack defaults, Go rules (`GO.md`), home lab deployment rules (`HOMELAB.md`), citations, and Kaneo as the issue tracker (one project per real project, archived when done; a Someday project for loose items; shared `idea`, `bug` and `chore` labels; the task is the record and PRs link back). The skills below load it.
 - **`grill-me`, `grill-with-docs`**: also load `conventions`.
 - **`to-spec`**: publishes a Kaneo task (`<prefix> Spec: <name>`) and confirms design choices first; adds Dependencies, Performance and Sources sections.
 - **`to-tickets`**: publishes Kaneo tasks in the Do / Done when format with `subtask` and `blocks` relations.
