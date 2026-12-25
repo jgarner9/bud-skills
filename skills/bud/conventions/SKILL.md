@@ -1,6 +1,6 @@
 ---
 name: conventions
-description: This user's engineering conventions (Go stdlib-first, why-this-dependency checks, performance trade-offs, stack defaults, cited facts, Kaneo as tracker). Use whenever designing, planning, specifying, ticketing or implementing code for them.
+description: This user's engineering conventions (Go stdlib-first, why-this-dependency checks, performance trade-offs, home lab deployment, stack defaults, cited facts, Kaneo as tracker). Use whenever designing, planning, specifying, ticketing or implementing code for them.
 ---
 
 # Conventions
@@ -23,16 +23,21 @@ Apply these on top of whatever skill is running.
 - Default to Go and its standard library. JS, Python or Bash are fine when they fit better: say why.
 - Any third-party dependency gets its own question titled **"Why this dependency?"**, answering: what it does, why the stdlib (or a few dozen lines of our own) isn't enough, size and transitive deps, maintenance and license, known vulnerabilities (`govulncheck`, advisories), and the alternatives. Recommend the smallest well-vetted option, or none.
 - Never add a dependency that wasn't approved this way.
+- **Before designing, writing or reviewing Go code, read [`GO.md`](GO.md)**: the chosen SQLite driver, error handling, logging, project layout and HTTP rules.
 
 ## Performance
 
 For each option, call out the trade-off: latency, memory and allocations, throughput, complexity, operational cost. Optimize top to bottom, and say when an optimization isn't worth its complexity yet.
 
+- **Measure what adds complexity.** An optimization that makes the code harder to follow needs numbers from before and after: `go test -bench` with `-benchmem`, a `pprof` profile, a query plan, or Lighthouse for pages. Without them, call it a guess and measure first. A simple fix, such as moving a query out of a loop, needs no benchmark.
+- **Redis comes last.** Add it after a measured slow read that an in-process cache can't fix, for example because several processes must share the cache.
+- **Cached data**: delete the key when the source changes, and give every key an expiry as a safety net. Give a Redis cache a `maxmemory` limit and the `allkeys-lru` policy.
+
 ## Stack defaults
 
 Propose these unless the problem argues otherwise, and say when it does:
-- Storage: SQLite for small programs; Postgres or a NoSQL store for bigger ones; Redis for caching.
-- Hosting: Docker on the home lab, reached over Tailscale. Code and CI/CD on GitHub (Actions).
+- Storage: SQLite for small programs; Postgres or a NoSQL store for bigger ones; Redis for caching, once the Performance rules call for it.
+- Hosting: Docker on the home lab, reached over Tailscale. Code and CI/CD on GitHub (Actions). **Before writing or reviewing a Compose file, a Dockerfile or a deployment plan, read [`HOMELAB.md`](HOMELAB.md)**: networking, image pinning, secrets, service limits and backups.
 - Frontend: plain HTML/JS or htmx.
 - Dev machine: macOS. Free or self-hosted only: no new paid services or subscriptions.
 
