@@ -12,6 +12,8 @@ A personal fork of [mattpocock/skills](https://github.com/mattpocock/skills) (MI
 - **`code-review`**: finds the spec from Kaneo ticket IDs in commits or the branch name.
 - **`ask-bud`** (`skills/bud/ask-bud/`): `ask-matt`'s skill router, rewritten for this plugin's skills and Kaneo.
 - **`socratic-tutor`** (`skills/bud/socratic-tutor/`): replaces `teach`. Based on Jane Street's [socratic-tutor](https://github.com/janestreet/agent_skills/blob/master/socratic-tutor/SKILL.md) (MIT, © Jane Street Group, LLC; license in that folder), plus mission, cited sources, Go examples and a `./tutor/` state file.
+- **`ui-review`** (`skills/bud/ui-review/`): one pass over a page for usability, accessibility (WCAG 2.2 AA) and UI text. Replaces the critique, accessibility and copy skills of Anthropic's Design plugin. It downloads a pinned [axe-core](https://github.com/dequelabs/axe-core) (MPL-2.0) to a temp folder when it runs; axe-core isn't bundled here.
+- **`writing-for-agents`**: adds the steps for shipping a skill in this plugin.
 - **Plugin list** (`.claude-plugin/plugin.json`): only the kept skills. Upstream skills not listed stay in the tree so upstream merges stay clean; add a path back to the list to enable one.
 - Removed upstream's release and triage-bot workflows.
 
