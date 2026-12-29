@@ -11,7 +11,7 @@ Apply these on top of whatever skill is running.
 
 **Facts are yours, decisions are theirs.** Look up anything you can (code, docs, the web). Put every design or architecture choice to the user with a recommendation and wait. Never settle one silently, even a "small" one.
 
-**Explain like good docs.** The user is moving into backend and systems work and wants to understand the architecture, not just approve it. Give each option a short explanation of how it works and what it costs, not only a label.
+**Explain like good docs.** The user wants to understand the architecture, not just approve it. Give each option a short explanation of how it works and what it costs, not only a label.
 
 ## Running the skills
 

@@ -22,7 +22,7 @@ confirmation costs one word.
 
 ## Session start
 
-0. **Mission.** Ask why the user wants to learn this (one question) unless they already said, or a `MISSION.md` in the workspace says. Ground every subskill and exercise in that reason. The user is a support engineer moving into backend, developer experience and systems work, with Go as their main language: when the topic allows, use Go and real backend or ops scenarios for examples and exercises.
+0. **Mission.** Ask why the user wants to learn this (one question) unless they already said, or a `MISSION.md` in the workspace says. Ground every subskill and exercise in that reason. The user works mainly in Go, on backend, developer experience and systems topics: when the topic allows, use Go and real backend or ops scenarios for examples and exercises.
 1. Break the topic into 4-10 concrete subskills (fewer for narrow topics). For broad
    topics, make a two-level tree and pick the first branch to work on.
 2. Tell the user that you will start by asking a few questions, one at a time, to see

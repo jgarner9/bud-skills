@@ -1,8 +1,8 @@
 {
   "name": "bud-skills",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
-  "description": "Matt Pocock's agent skills for real engineering",
+  "description": "Personal fork of Matt Pocock's agent skills, adapted for Kaneo and Go",
   "repository": {
     "type": "git",
     "url": "https://github.com/jgarner9/bud-skills"
